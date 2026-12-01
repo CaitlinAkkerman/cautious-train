@@ -187,7 +187,7 @@ strong { color: var(--yellow); }
 .slab {
   --ring: linear-gradient(120deg, #ff2bd6, #ff7a00, #fff200, #c6ff00, #00f0ff, #8a2be2, #ff2bd6);
   position: relative;
-  margin: 3.5rem 0;
+  margin-block: 3.5rem;
   padding: clamp(1.8rem, 4vw, 3rem);
   border: 5px solid transparent;
   border-radius: 40px 26px 44px 30px / 30px 44px 26px 40px;
@@ -237,6 +237,15 @@ strong { color: var(--yellow); }
   width: 100%;
   border-radius: inherit;
   animation: acidHue 16s linear infinite;
+}
+
+/* Project cards: colored border + hard shadow (color comes from inline style) */
+.neon-card {
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 28px 20px 30px 22px / 22px 30px 20px 28px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 /* Blobby little cards (skills, etc.) */
