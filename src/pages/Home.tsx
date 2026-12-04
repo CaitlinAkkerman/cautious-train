@@ -44,7 +44,7 @@ const projects: Project[] = [
     tags: ["HTML", "CSS", "JavaScript"],
     color: "#fff200",
     path: "",
-    screenshots: ["/images/mood-1.png", "/images/mood-2.png", "/images/mood-3.png"],
+    screenshots: ["/images/mood-1.png", "/images/mood-2.png"],
   },
   {
     id: "guilt-trip",
@@ -54,7 +54,7 @@ const projects: Project[] = [
     tags: ["HTML", "CSS", "JavaScript"],
     color: "#c6ff00",
     path: "",
-    screenshots: ["/images/guilt-trip-1.png", "/images/guilt-trip-2.png", "/images/guilt-trip-3.png"],
+    screenshots: ["/images/guilt-trip-1.png", "/images/guilt-trip-2.png"],
   },
 ];
 
