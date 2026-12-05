@@ -17,49 +17,49 @@ const certificates: Certificate[] = [
     id: "foundations",
     title: "Foundations: Data, Data, Everywhere",
     filename: "foundations_cert.pdf",
-    color: "#ff2bd6",
+    color: "#f72ed2",
     description: "Core principles of data analytics and the data analysis process.",
   },
   {
     id: "prepare",
     title: "Prepare Data for Exploration",
     filename: "prepare_data_cert.pdf",
-    color: "#00f0ff",
+    color: "#8ff0d3",
     description: "Data collection, organization, and preparation techniques.",
   },
   {
     id: "process",
     title: "Process Data from Dirty to Clean",
     filename: "process_data_cert.pdf",
-    color: "#fff200",
+    color: "#bdff2e",
     description: "Data cleaning, validation, and integrity best practices.",
   },
   {
     id: "query",
     title: "Query Databases with SQL",
     filename: "querying_databases_cert.pdf",
-    color: "#ff7a00",
+    color: "#f6b3d3",
     description: "SQL fundamentals for data extraction and manipulation.",
   },
   {
     id: "analyze",
     title: "Analyze Data to Answer Questions",
     filename: "analyza_data_cert.pdf",
-    color: "#b66dff",
+    color: "#c9a8f2",
     description: "Statistical analysis and data interpretation methods.",
   },
   {
     id: "visualize",
     title: "Share Data Through the Art of Visualization",
     filename: "charts_dashboards_cert.pdf",
-    color: "#c6ff00",
+    color: "#ff8be6",
     description: "Creating compelling charts, dashboards, and data stories.",
   },
   {
     id: "decisions",
     title: "Ask Questions to Make Data-Driven Decidions",
     filename: "data_driven_decisions_cert.pdf",
-    color: "#ff1744",
+    color: "#b8f5e3",
     description: "Learn how to ask effective questions, make data-driven decisions, and meet stakeholders’ needs.",
   },
 ];
@@ -69,11 +69,11 @@ function CertificateCard({ cert, index }: { cert: Certificate; index: number }) 
 
   return (
     <Card
-      className="neon-card group relative flex h-full min-h-[240px] flex-col overflow-hidden transition-all duration-300"
+      className="group relative flex h-full min-h-[240px] flex-col overflow-hidden rounded-3xl border bg-card backdrop-blur-md transition-all duration-300"
       style={{
         transform: isHovered ? "translateY(-4px)" : "translateY(0)",
-        borderColor: cert.color,
-        boxShadow: `${isHovered ? 7 : 4}px ${isHovered ? 7 : 4}px 0 ${cert.color}`,
+        borderColor: isHovered ? cert.color : undefined,
+        boxShadow: isHovered ? `0 0 40px -8px ${cert.color}` : "none",
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -91,7 +91,7 @@ function CertificateCard({ cert, index }: { cert: Certificate; index: number }) 
       <CardHeader className="relative z-10 pb-2">
         <div className="flex items-center gap-3">
           <Award className="h-8 w-8 shrink-0" style={{ color: cert.color }} />
-          <CardTitle className="font-display text-lg font-normal tracking-wide">
+          <CardTitle className="font-display text-lg tracking-tight">
             {cert.title}
           </CardTitle>
         </div>
@@ -125,7 +125,7 @@ export default function Certificates() {
         <div className="max-w-[980px] mx-auto flex items-center gap-4">
           <Link
             to="/"
-            className="nav-pill inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-foreground hover:text-primary transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-bold text-foreground backdrop-blur-md transition-colors hover:text-primary"
           >
             <ChevronLeft className="w-5 h-5" />
             Back to Portfolio
@@ -135,18 +135,18 @@ export default function Certificates() {
 
       <main className="max-w-[980px] mx-auto px-5 pb-16">
       {/* Hero Section */}
-      <section className="slab">
+      <section className="pt-12 pb-8 md:pt-20">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-4 mb-6">
-            <Award className="w-12 h-12 text-[#fff200]" />
-            <Badge variant="outline" className="font-medium border-[#00f0ff]/50 text-[#00f0ff]">
+            <Award className="w-12 h-12 text-primary" />
+            <Badge variant="outline" className="font-medium border-primary/40 text-primary">
               Google Career Certificates
             </Badge>
           </div>
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter mb-6">
             <span className="block">Data Analytics</span>
-            <span className="block" style={{ color: "#4285F4" }}>Certificates</span>
+            <span className="block text-trip">Certificates</span>
           </h1>
 
           <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl leading-relaxed">
@@ -156,9 +156,9 @@ export default function Certificates() {
       </section>
 
       {/* Certificates Grid */}
-      <section className="slab ring-hot">
+      <section className="py-12">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl mb-8">
+          <h2 className="text-3xl md:text-4xl mb-8 text-primary">
             All Certificates ({certificates.length})
           </h2>
 

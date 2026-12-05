@@ -22,7 +22,7 @@ const projects: Project[] = [
     description: "Full-stack period tracking app with cycle predictions, household management, and data export features. Built with React, Node.js, and SQLite.",
     longDescription: "Synced is a full-stack period tracking app designed for real-life use. It includes cycle predictions based on logged data, household management so multiple people can stay in sync, and data export features for sharing with healthcare providers. Built with React on the frontend, Node.js on the backend, and SQLite for data storage.",
     tags: ["React", "Node.js", "SQLite", "Full-Stack"],
-    color: "#ff2bd6",
+    color: "#f72ed2",
     path: "/home/workspace/Synced",
     screenshots: ["/images/synced-1.png", "/images/synced-2.png"],
   },
@@ -32,7 +32,7 @@ const projects: Project[] = [
     description: "A privacy-first budgeting app that tracks spending, debts, goals, and bills, built with React.",
     longDescription: "Bright Budget is a privacy-first personal finance app built with React and Vite. It tracks budgets, debts, savings goals, and recurring bills, with spending trends and overspend warnings. All data stays in your browser.",
     tags: ["React", "Vite", "localStorage"],
-    color: "#00f0ff",
+    color: "#8ff0d3",
     path: "/home/workspace/bill-tracker",
     screenshots: ["/images/bill-tracker-1.png", "/images/bill-tracker-2.png", "/images/bill-tracker-3.png"],
   },
@@ -42,7 +42,7 @@ const projects: Project[] = [
     description: "Click a mood and the whole page re-tints to match it. Type any feeling and it gets hashed into a unique palette. Includes copy buttons for hex, CSS variables, and keyboard shortcuts.",
     longDescription: "Mood Palette is a color tool with 10 preset moods — including Existential Dread, Caffeinated, and Unearned Confidence — plus a text input that hashes any feeling into a consistent 5-color palette. The same word always gives the same colors. You can copy a single hex, all five, or the whole palette as CSS variables. Hit 1–5 to copy swatches by keyboard, or Surprise me for a random mood.",
     tags: ["HTML", "CSS", "JavaScript"],
-    color: "#fff200",
+    color: "#c9a8f2",
     path: "",
     screenshots: ["/images/mood-1.png", "/images/mood-2.png"],
   },
@@ -52,7 +52,7 @@ const projects: Project[] = [
     description: "A task tracker that gets harder to use the longer you ignore it. Overdue tasks raise a neglect meter that triggers blur, dodging buttons, scrambled text, and creepy whispers.",
     longDescription: "Guilt Trip is a single-file task tracker with a passive-aggressive streak. Every task has a due date, and overdue tasks raise a neglect meter that progressively breaks the UI — blur, laggy clicks, buttons that dodge your cursor, scrambled task names, and creepy whispers. A triage screen greets you on return. Finishing a task clears its neglect. Snooze quiets the chaos for a minute, then it comes back harder.",
     tags: ["HTML", "CSS", "JavaScript"],
-    color: "#c6ff00",
+    color: "#bdff2e",
     path: "",
     screenshots: ["/images/guilt-trip-1.png", "/images/guilt-trip-2.png"],
   },
@@ -96,8 +96,8 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
         onClick={onClose}
       >
       <div
-        className="slab relative w-full max-w-2xl overflow-hidden"
-        style={{ margin: 0, padding: 0, maxHeight: "90vh", overflowY: "auto" }}
+        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-border bg-card-solid shadow-glow"
+        style={{ maxHeight: "90vh", overflowY: "auto" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -190,11 +190,11 @@ function ProjectCard({ project, index, onClick }: { project: Project; index: num
 
   return (
     <Card
-      className="neon-card group relative flex h-full min-h-[240px] flex-col overflow-hidden transition-all duration-300 cursor-pointer"
+      className="group relative flex h-full min-h-[240px] flex-col overflow-hidden rounded-3xl border bg-card backdrop-blur-md transition-all duration-300 cursor-pointer"
       style={{
         transform: isHovered ? "translateY(-8px)" : "translateY(0)",
-        borderColor: project.color,
-        boxShadow: `${isHovered ? 7 : 4}px ${isHovered ? 7 : 4}px 0 ${project.color}`,
+        borderColor: isHovered ? project.color : undefined,
+        boxShadow: isHovered ? `0 0 40px -8px ${project.color}` : "none",
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -214,10 +214,10 @@ function ProjectCard({ project, index, onClick }: { project: Project; index: num
       <CardHeader className="relative z-10 p-4 pb-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="font-display text-3xl font-normal" style={{ color: project.color }}>
+            <span className="font-display text-3xl" style={{ color: project.color }}>
               {String(index + 1).padStart(2, "0")}
             </span>
-            <CardTitle className="font-display text-xl font-normal tracking-wide">
+            <CardTitle className="font-display text-xl tracking-tight">
               {project.title}
             </CardTitle>
           </div>
@@ -252,7 +252,7 @@ function ProjectCard({ project, index, onClick }: { project: Project; index: num
 }
 
 export default function Home() {
-  const colors = ["#ff2bd6", "#00f0ff", "#fff200", "#c6ff00", "#ff7a00"];
+  const colors = ["#f72ed2", "#8ff0d3", "#c9a8f2", "#bdff2e", "#ff7a00"];
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   return (
@@ -264,13 +264,13 @@ export default function Home() {
 
       <main className="max-w-[980px] mx-auto px-5 pt-12 pb-16">
       {/* Hero Section */}
-      <section className="slab">
+      <section className="pt-16 pb-8 md:pt-24">
         <div className="max-w-4xl mx-auto">
 
 
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter mb-6 leading-tight">
             <span className="block">Some Stuff</span>
-            <span className="block" style={{ color: colors[0] }}>and a Few Things</span>
+            <span className="block text-trip">and a Few Things</span>
           </h1>
 
           <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl leading-relaxed">
@@ -280,9 +280,9 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section className="slab ring-cool">
+      <section className="py-12">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl md:text-3xl mb-8">
+          <h2 className="text-3xl md:text-4xl mb-8 text-primary">
             Web Applications
           </h2>
           <div className="grid grid-cols-1 auto-rows-fr md:grid-cols-2 gap-5">
@@ -299,25 +299,25 @@ export default function Home() {
       </section>
 
       {/* Certificates Section */}
-      <section className="slab ring-sun">
+      <section className="py-12 border-t border-border">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
-              <Award className="w-8 h-8 text-[#fff200]" />
-              <h2 className="text-2xl md:text-3xl">
+              <Award className="w-8 h-8 text-primary" />
+              <h2 className="text-3xl md:text-4xl text-primary">
                 Certifications
               </h2>
             </div>
             <Link
               to="/certificates"
-              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-[#fff200] transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
             >
               View All
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <Card className="neon-card relative overflow-hidden" style={{ borderColor: "#00f0ff", boxShadow: "4px 4px 0 #00f0ff" }}>
+          <Card className="neon-card relative overflow-hidden" style={{ borderColor: "#8ff0d3", boxShadow: "4px 4px 0 #00f0ff" }}>
             <div
               className="absolute inset-0 rounded-xl"
               style={{ background: "linear-gradient(135deg, rgba(66, 133, 244, 0.1), transparent)" }}
@@ -334,7 +334,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex-1" />
-                <Badge variant="outline" className="w-fit font-medium border-[#fff200]/40 text-[#fff200]">
+                <Badge variant="outline" className="w-fit font-medium border-primary/40 text-primary">
                   7 Courses Completed
                 </Badge>
               </div>
