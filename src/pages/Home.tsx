@@ -18,19 +18,19 @@ interface Project {
 const projects: Project[] = [
   {
     id: "synced",
-    title: "Synced",
+    title: "All Synced Up",
     description: "Full-stack period tracking app with cycle predictions, household management, and data export features. Built with React, Node.js, and SQLite.",
     longDescription: "Synced is a full-stack period tracking app designed for real-life use. It includes cycle predictions based on logged data, household management so multiple people can stay in sync, and data export features for sharing with healthcare providers. Built with React on the frontend, Node.js on the backend, and SQLite for data storage.",
     tags: ["React", "Node.js", "SQLite", "Full-Stack"],
     color: "#f72ed2",
     path: "/home/workspace/Synced",
-    screenshots: ["/images/synced-1.png", "/images/synced-2.png"],
+    screenshots: ["/images/synced-1.png", "/images/synced-2.png", "/images/synced-3.png"],
   },
   {
     id: "bill-tracker",
-    title: "Bright Budget",
+    title: "Better Budget",
     description: "A privacy-first budgeting app that tracks spending, debts, goals, and bills, built with React.",
-    longDescription: "Bright Budget is a privacy-first personal finance app built with React and Vite. It tracks budgets, debts, savings goals, and recurring bills, with spending trends and overspend warnings. All data stays in your browser.",
+    longDescription: "Better Budget is a privacy-first personal finance app built with React and Vite. It tracks budgets, debts, savings goals, and recurring bills, with spending trends and overspend warnings. All data stays in your browser.",
     tags: ["React", "Vite", "localStorage"],
     color: "#8ff0d3",
     path: "/home/workspace/bill-tracker",
@@ -44,7 +44,7 @@ const projects: Project[] = [
     tags: ["HTML", "CSS", "JavaScript"],
     color: "#c9a8f2",
     path: "",
-    screenshots: ["/images/mood-1.png", "/images/mood-2.png"],
+    screenshots: ["/images/mood-1.png", "/images/mood-2.png", "/images/mood-3.png"],
   },
   {
     id: "guilt-trip",
@@ -54,7 +54,7 @@ const projects: Project[] = [
     tags: ["HTML", "CSS", "JavaScript"],
     color: "#bdff2e",
     path: "",
-    screenshots: ["/images/guilt-trip-1.png", "/images/guilt-trip-2.png"],
+    screenshots: ["/images/guilt-trip-1.png", "/images/guilt-trip-2.png", "/images/guilt-trip-3.png"],
   },
 ];
 
