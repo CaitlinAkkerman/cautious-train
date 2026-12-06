@@ -268,7 +268,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto">
 
 
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter mb-6 leading-tight">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black mb-6 leading-tight">
             <span className="block">Some Stuff</span>
             <span className="block text-trip">and a Few Things</span>
           </h1>

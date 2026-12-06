@@ -144,7 +144,7 @@ export default function Certificates() {
             </Badge>
           </div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter mb-6">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black mb-6">
             <span className="block">Data Analytics</span>
             <span className="block text-trip">Certificates</span>
           </h1>
