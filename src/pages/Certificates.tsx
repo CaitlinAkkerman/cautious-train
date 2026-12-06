@@ -69,7 +69,7 @@ function CertificateCard({ cert, index }: { cert: Certificate; index: number }) 
 
   return (
     <Card
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card backdrop-blur-md transition-all duration-300"
+      className="group relative flex h-full flex-col gap-0 overflow-hidden rounded-3xl py-0 border bg-card backdrop-blur-md transition-all duration-300"
       style={{
         transform: isHovered ? "translateY(-4px)" : "translateY(0)",
         borderColor: isHovered ? cert.color : undefined,
@@ -88,7 +88,7 @@ function CertificateCard({ cert, index }: { cert: Certificate; index: number }) 
 
 
 
-      <CardHeader className="relative z-10 pb-2">
+      <CardHeader className="relative z-10 px-5 pt-4 pb-1">
         <div className="flex items-center gap-3">
           <Award className="h-8 w-8 shrink-0" style={{ color: cert.color }} />
           <CardTitle className="font-display text-lg tracking-tight">
@@ -97,8 +97,8 @@ function CertificateCard({ cert, index }: { cert: Certificate; index: number }) 
         </div>
       </CardHeader>
 
-      <CardContent className="relative z-10 flex flex-1 flex-col pb-5">
-        <p className="text-muted-foreground leading-relaxed">
+      <CardContent className="relative z-10 flex flex-1 flex-col px-5 pt-0 pb-4">
+        <p className="text-sm text-muted-foreground leading-snug">
           {cert.description}
         </p>
 
