@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Award, ExternalLink, ChevronLeft } from "lucide-react";
+import { Award, ChevronLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface Certificate {
@@ -102,16 +102,7 @@ function CertificateCard({ cert, index }: { cert: Certificate; index: number }) 
           {cert.description}
         </p>
 
-        <a
-          href={`/api/certificates/${cert.filename}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-auto inline-flex items-center gap-2 self-start text-sm font-medium transition-colors hover:opacity-80"
-          style={{ color: cert.color }}
-        >
-          <ExternalLink className="w-4 h-4" />
-          View Certificate
-        </a>
+
       </CardContent>
     </Card>
   );
