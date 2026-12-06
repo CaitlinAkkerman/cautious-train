@@ -69,7 +69,7 @@ function CertificateCard({ cert, index }: { cert: Certificate; index: number }) 
 
   return (
     <Card
-      className="group relative flex h-full min-h-[240px] flex-col overflow-hidden rounded-3xl border bg-card backdrop-blur-md transition-all duration-300"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card backdrop-blur-md transition-all duration-300"
       style={{
         transform: isHovered ? "translateY(-4px)" : "translateY(0)",
         borderColor: isHovered ? cert.color : undefined,
@@ -97,8 +97,8 @@ function CertificateCard({ cert, index }: { cert: Certificate; index: number }) 
         </div>
       </CardHeader>
 
-      <CardContent className="relative z-10 flex flex-1 flex-col">
-        <p className="text-muted-foreground leading-relaxed mb-4">
+      <CardContent className="relative z-10 flex flex-1 flex-col pb-5">
+        <p className="text-muted-foreground leading-relaxed">
           {cert.description}
         </p>
 
@@ -153,7 +153,7 @@ export default function Certificates() {
             All Certificates ({certificates.length})
           </h2>
 
-          <div className="grid grid-cols-1 auto-rows-fr gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {certificates.map((cert, index) => (
               <CertificateCard key={cert.id} cert={cert} index={index} />
             ))}
